@@ -133,7 +133,7 @@ function teacherHome(){
 function reportLinks(){
  const grades=[{grade:1,count:12,gid:731001},{grade:2,count:13,gid:731002},{grade:3,count:13,gid:731003}];
  return '<section class="card"><h2>구글 시트에 학급 보고</h2><p>우리 학년에서 반을 고른 뒤 시트를 여세요. 선택한 반의 입력 칸이 열립니다.</p><div class="gradeLinks">'+grades.map(({grade,count,gid})=>{
- const url='https://docs.google.com/spreadsheets/d/1fLOm8QPESHvy_15W1w5-WuGPtEUGrH_r3so-Bsm-8Y8/edit#gid='+gid;
+ const url='https://docs.google.com/spreadsheets/d/1-GnzbTxfVs5DWddN0bd1N1krtj819NkbF3fY9SWNWnU/edit#gid='+gid;
  const options=Array.from({length:count},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'반</option>').join('');
  return '<div><label>'+grade+'학년<select aria-label="'+grade+'학년 보고할 반" data-sheet="'+url+'">'+options+'</select></label><a href="'+url+'&amp;range=C5:E5" target="_blank" rel="noopener noreferrer">'+grade+'학년 시트 열기 ↗</a></div>';
  }).join('')+'</div></section>';
@@ -172,7 +172,7 @@ function teacherPage(route,n){
  return back()+head('담임 업무',route==='reset'?'교육디지털원패스 비밀번호 초기화':tasks[route],route==='reset'?'원패스 교직원 로그인 → 회원정보 → 학생회원가입 → 대상 학생의 초기화':'')+card(steps,clamp(n,steps.length),route+'/',route==='assist'?['check/0','가입 현황 확인 →']:['report','학급 보고로 →'],route==='reset'?'담임교사 지원 매뉴얼 · 12~19쪽':route==='assist'?'담임교사 지원 매뉴얼 · 3~11쪽':'담임교사 지원 매뉴얼 · 4~7쪽');
 }
 function messages(){
- const guide='https://yeobtech.github.io/penz-student-guide/';
+ const guide='https://bit.ly/49y8W8V';
  const notes=[['학생·학부모에게 보낼 안내',cfg.school+' 학생·학부모님께\n학생 가입 기한은 '+cfg.due+'입니다. 수업 준비는 세 단계입니다. 이미 마친 단계는 건너뛰세요. 만 14세 미만 학생은 보호자와 함께 인증해 주세요.\n① 교육디지털원패스 학생 계정 준비 '+URLS.one+'\n② 펜즈 회원가입 '+URLS.join+' (완료 화면이나 로그인 성공 화면을 담임에게 보여 주세요.)\n③ 펜즈에 로그인한 뒤 구글 워크스페이스 가입·연동 '+URLS.home+'\n원패스 아이디나 비밀번호가 기억나지 않으면 '+URLS.one+' 첫 화면의 ‘아이디/비밀번호 찾기’를 먼저 누르세요. 휴대전화나 가입 때 등록한 이메일로 찾기 어렵다면 담임에게 원패스 비밀번호 초기화를 요청하세요.\n사진으로 보는 안내 '+guide+'\n교내 문의 '+cfg.contact],['미확인 학생에게 보낼 짧은 알림',cfg.school+' 펜즈 가입 확인 안내입니다. '+cfg.due+'까지 '+URLS.join+' 에서 가입한 뒤 담임에게 완료 화면을 보여 주세요. 펜즈 다음은 구글 워크스페이스 가입입니다.\n원패스 계정을 잊었다면 '+URLS.one+' → 아이디/비밀번호 찾기를 먼저 이용하세요.\n단계별 안내 '+guide]];
  return notes.map(([h,m],i)=>'<section class="card"><h3>'+h+'</h3><p class="copytext" id="msg'+i+'">'+esc(m)+'</p><button class="btn solid" data-copy="msg'+i+'">문구 복사</button><p class="statusline" role="status"></p></section>').join('');
 }
