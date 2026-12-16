@@ -61,7 +61,7 @@ footer{padding-block:10px 36px;font-size:16px;color:var(--mute)}.stepping footer
 @media(max-height:480px){.dock{position:static;padding:6px}.stepping footer{padding-bottom:20px}}
 
 main:focus-visible{outline:none}body.front[data-role=teacher] header>div,body.front[data-role=teacher] footer{max-width:1140px}
-.tabdemo{max-width:360px;border:1px solid var(--line);background:white;border-radius:12px;overflow:hidden;margin:14px auto;text-align:center}
+.shot.detail .shotcanvas{max-width:min(100%,var(--preview-max),300px)}
 .tabdemo>div:first-child{background:#e2eaf2;letter-spacing:.04em;font-weight:bold;padding:8px}.tabdemo b{display:inline-block;width:30px;border:2px solid var(--blue);border-radius:7px;color:var(--blue);background:white;outline:2px solid #c43313;outline-offset:3px}.tabdemo .demo{margin:0;border:none}.tabdemo strong{outline:2px solid var(--blue)}
 @media(max-width:690px){.shots .detail{grid-row:1}.ageLine{gap:3px 10px}.shot.detail .shotcanvas{max-width:min(100%,var(--mobile-max),300px)}.shotlabel{margin-top:0}.stepTop .devices{margin:0}.photolabel{margin-top:12px;padding-top:10px}}
 
@@ -134,8 +134,6 @@ const more=(title,body,open=false)=>'<details '+(open?'open':'')+'><summary>'+ti
 const heading=(title,body='')=>'<h1>'+title+'</h1>'+(body?'<p class="intro">'+body+'</p>':'');
 const helpContact=()=>'<p>교내 문의　<a href="tel:'+esc(cfg.contact.replace(/[^0-9]/g,''))+'">'+esc(cfg.contact)+'</a></p>';
 const devices=()=>'<div class="devices" role="group" aria-label="가입에 사용하는 기기">'+['phone','pc'].map((k,i)=>'<button data-do="'+k+'" aria-pressed="'+(mobile===(i===0))+'">'+['휴대전화','컴퓨터'][i]+'</button>').join('')+'</div>';
-function switching(){
-return (mobile?'<div class="tabdemo" aria-label="브라우저 탭 전환 예시"><div>‹　 ›　 ⌂　 <b>2</b>　⋮</div><div class="demo"><strong>펜즈 안내</strong><span>가입 화면</span></div></div><p>숫자나 네모가 겹친 버튼 → <b>펜즈 안내</b>를 누르세요.</p><p>가입할 때는 같은 방법으로 원패스나 펜즈를 고르세요.</p>':'<div class="demo"><strong>왼쪽 · 안내</strong> <span>오른쪽 · 가입 화면</span></div><p>위쪽에서 가입 화면의 탭을 잡아 아래로 끌어 새 창으로 분리하세요. 안내 창과 가입 창을 화면 왼쪽과 오른쪽에 나란히 놓으세요.</p><p>창을 나누기 어려우면 위쪽 탭 제목을 눌러 화면을 바꾸세요.</p>')+'<p><b>다음</b>은 설명만 넘겨요. 실제 입력은 공식 사이트에서 하세요.</p>'}
 const supportLinks=()=>'<p>펜즈 가입 문의　<a href="tel:07049160738">070-4916-0738</a> / <a href="tel:07049160739">070-4916-0739</a><br>구글 문의　<a href="tel:07050563838">070-5056-3838</a><br>평일 09~18시 · '+ext(URLS.help,'공식 도움말','')+'</p>';
 function proof(){
 return '<div class="note"><b>이 안내 화면은 가입 증명이 아닙니다.</b><p>펜즈 공식 사이트에서 아래 둘 중 하나를 확인하세요.</p></div><div class="proof"><div><b>① 가입 직후</b><div class="mock"><small>화면 예시</small><strong>STEP 4　회원가입 완료</strong></div>원패스 가입 완료와 구분하세요.</div><div><b>② 이미 가입한 경우</b><div class="mock"><small>로그인 후 예시</small><strong>내 이름　●●● 님</strong>나의 정보관리</div>펜즈에 로그인해 본인 정보가 보이는지 확인하세요.</div></div>'+more('펜즈 로그인 후 화면 사진', '<p>위쪽에 내 이름과 로그아웃이 보이는지 확인하세요. 아래 사진은 개인정보를 제외한 서비스 영역입니다.</p>'+figure('example','펜즈 로그인 후 서비스 영역'))+ext(URLS.home,'펜즈에서 로그인 확인하기','btn')+'<p class="muted">학생이 직접 화면을 보여 주세요. 비밀번호와 인증번호는 보여 주거나 보내지 마세요.</p>'}
@@ -169,7 +167,7 @@ function problem(){
  if(r==='find')push('휴대전화와 이메일로도 못 찾겠어요','담임선생님께 원패스 가입 여부와 아이디 확인을 요청하세요. 비밀번호를 잊었다면 초기화를 요청하세요.');
  else push('이미 가입했거나 비밀번호를 잊었어요','다시 가입하기 전에 원패스에서 계정을 찾아보세요.'+link('find','원패스 계정 찾기','plain')+link('verify','펜즈 가입 확인하기','plain'));
  }
- push('사진과 달라요 · 가입 화면을 잃어버렸어요',devices()+switching()+'<p>가입 창을 닫은 경우에만 새로 여세요. 입력하던 내용이 사라질 수 있어요.</p>'+ext(r==='pen'?URLS.join:r==='workspace'||r==='verify'?URLS.home:URLS.one,'공식 사이트 새로 열기','btn'));
+ push('사진과 화면이 달라요',devices()+'<p>위치가 달라도 사진 속 버튼 이름을 찾으세요.</p>'+ext(r==='pen'?URLS.join:r==='workspace'||r==='verify'?URLS.home:URLS.one,'공식 사이트 새로 열기','btn'));
  return '<div class="bar"><h2 id="helpTitle">어디서 막혔나요?</h2>'+btn('close','닫기')+'</div>'+items.join('')+'<h3>그래도 어렵다면</h3><p>지금 보이는 단계 이름과 오류 문구만 알려 주세요. 비밀번호와 인증번호는 보내지 마세요.</p>'+helpContact()+supportLinks()
 }
 
@@ -195,7 +193,7 @@ function home(){
  '<section class="lookup">'+heading('① 원패스 가입 여부 조회')+'<p>교직원 인증서 로그인 → 회원정보 → 학생회원가입 → 우리 반 검색</p><div class="jump">'+link('check/0','사진으로 따라 하기 →','btn primary')+ext(URLS.one,'원패스 열기','btn')+'</div></section>'+
  '<div class="yn">'+link('check/4','Y 가입 · N 미가입　결과 읽기 →','')+'<b>원패스 Y만으로 펜즈 가입을 집계하지 마세요.</b></div>'+homeNotice()+
  '<div class="assists">'+row('proof','② 펜즈 가입 확인','가입 완료 또는 로그인 화면 확인')+row('report','③ 우리 반 보고','재학생 수와 펜즈 가입 인원 입력')+'</div>'+resume()+
- more('학생별 지원',row('assist/0','원패스 계정 만들기')+row('reset/0','비밀번호 초기화')+row('workspace/0','학교용 구글 연결'))+ext('https://yeobtech.github.io/penz-student-guide/','학생용 사진 안내','plain')+link('guide','기기별 화면 사용법','plain');
+ more('학생별 지원',row('assist/0','원패스 계정 만들기')+row('reset/0','비밀번호 초기화')+row('workspace/0','학교용 구글 연결'))+ext('https://yeobtech.github.io/penz-student-guide/','학생용 사진 안내','plain');
 }
 function report(){
  return heading('우리 반 가입 인원 보고','담임 보고 기한　'+esc(cfg.reportDue)+'까지')+criteria()+box('1. 입력할 숫자 두 개를 확인하세요.','<p>예시 · 재학생 30명 중 27명 확인</p><table class="sample"><thead><tr><th>학년</th><th>반</th><th>C · 재학생</th><th>D · 완료</th><th>E · 비고</th></tr></thead><tbody><tr><td>2</td><td>12</td><td>30</td><td>27</td><td>3명 확인 중</td></tr></tbody></table><p><b>C열</b>　미응답자를 포함한 실제 재학생 수를 적습니다. 빈 번호는 제외합니다.<br><b>D열</b>　직접 확인한 학생 수를 적습니다. 없으면 0입니다.<br><b>E열</b>　비워 두셔도 됩니다. 이름과 계정 정보는 적지 마세요.</p>')+box('2. 우리 반을 선택하세요.','<div class="fields"><select id="grade" aria-label="학년"><option value="">학년 선택</option>'+grades.map(g=>'<option value="'+g.grade+'">'+g.grade+'학년</option>').join('')+'</select><select id="room" aria-label="반" disabled><option value="">반 선택</option></select></div><div id="target" aria-live="polite"></div><p>학년과 반을 확인한 뒤 C·D열에 입력하세요.</p><p>자동 저장 후 다시 열어 숫자를 확인하세요.</p>')+btn('help','입력할 수 없어요','plain');
@@ -216,7 +214,7 @@ function renderPage(){
  if(route==='report')return report();
  if(route==='messages')return home();
  if(route==='proof')return heading('펜즈 가입 확인 기준')+criteria()+table()+proof()+link('report','다음 · 학급 보고','btn primary wide');
- if(route==='guide')return heading('화면을 오가는 방법')+devices()+switching();
+ if(route==='guide')return stepPage('check','',0,checkPath('check'));
  if(route==='workspace')return stepPage(route,'',a,workspaceSteps());
  if(['assist','check','reset'].includes(route))return stepPage(route,'',a,checkPath(route));
  return home()
@@ -243,7 +241,7 @@ function stepPage(r,age,num,steps){
  const end=pen&&last;
  const popup=id==='terms2'?more('상세보기 창에서 확인 버튼 찾기',figure('termsPopup','약관을 읽고 확인 누르기')):'';
  const rescue=(teacher?['yn','modify'].includes(id)||r==='check'&&last:one&&['authu','autho','email'].includes(id)||pen&&i===2||find&&i===1)?homeNotice()+(teacher?'':'<p class="muted">집에서도 안 되면 담임선생님께 알려 주세요.</p>'):'';
- const launch=i===first||ws&&i===6?ext(direct,ws&&i===6?'펜즈 메인 열기':start,'btn launch')+'<span class="caption">새 화면에서 진행하세요.</span>':!last&&i>first?'<p class="hint">열어 둔 '+(ws||pen&&i!==4?'펜즈':'원패스')+' 화면에서 진행하세요.</p>':'';
+ const launch=i===first||ws&&i===6?ext(direct,ws&&i===6?'펜즈 메인 열기':start,'btn launch'):'';
  const extra=teacher?(r==='check'&&i===4?row('assist/0','N · 가입 지원이 필요해요')+row('reset/0','Y · 비밀번호를 잊었어요'):r==='assist'&&i===0?'<div class="note">직접 가입한 학생은 담임에게 별도 제출할 필요가 없습니다. 동의서 양식은 교내 담당자에게 문의하세요.</div>':''):one||pen&&i===4?link('find/'+age+'/0','원패스 계정을 잊었어요','plain')+(one?link('pen/'+age+'/0','이미 원패스가 있어요','plain'):''):find&&i===1?row(base+2,'두 방법 다 사용할 수 없어요'):'';
  if(find&&i===1){next='known';label='찾았어요 →'}
  return '<div class="stepTop"><strong>'+path+names[r]+'</strong>'+devices()+'</div><div class="progress"><progress max="'+steps.length+'" value="'+(i+1)+'"></progress><span>설명 '+(i+1)+' / '+steps.length+' · '+(steps.length-i-1)+'개 남음</span></div>'+
@@ -254,7 +252,6 @@ function stepPage(r,age,num,steps){
  (pic?'<div class="photolabel">'+(mobile&&pic===id?'컴퓨터 예시 · 휴대전화에서는 같은 글자를 찾으세요.':mobile?'휴대전화 화면':'컴퓨터 화면')+'</div>'+figure(pic,title):'')+
  popup+extra+'</article>'+
  more('이 절차의 전체 순서','<ol>'+steps.map(([t],j)=>'<li>'+link(base+j,t,j===i?'current':'')+'</li>').join('')+'</ol>')+
- more('가입 화면과 안내를 오가는 방법',switching())+
  '<p class="muted">'+(saved?'이 기기에 안내 위치만 저장돼요.':'이 브라우저에서는 이어서 보기를 저장할 수 없습니다. 현재 설명 번호를 기억해 주세요.')+'</p>'+
  '<nav class="dock" aria-label="안내 이동"><div>'+link(i?base+(i-1):initial,'← 이전')+btn('help','안 돼요','btn trouble')+(end?btn('confirm','확인하기','btn primary'):link(next,label,'btn primary'))+'</div></nav>'
 }
